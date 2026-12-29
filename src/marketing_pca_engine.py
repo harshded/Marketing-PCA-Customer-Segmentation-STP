@@ -135,6 +135,7 @@ AZUREVOYAGE_COMPETITORS: List[Dict[str, str]] = [
 ]
 
 
+# Summarize Varimax PCA; output confirms 2 orthogonal factors capture 75.4% variance (44.7% Affluent Loyalty + 30.7% Digital Engagement).
 def compute_varimax_pca_summary() -> Dict[str, Any]:
     """Verify sum-of-squared loadings and variance proportions from the JASP Varimax solution."""
     ss_pc1 = sum(row["pc1"] ** 2 for row in PCA_LOADINGS_JASP)
@@ -160,6 +161,7 @@ def get_top_correlations(min_abs_r: float = 0.65) -> List[Dict[str, Any]]:
     )
 
 
+# Project customer metrics onto PC1 and PC2; output assigns 1 of 4 quadrants and maps each persona to a targeted GTM playbook.
 def classify_customer_persona(customer_features: Dict[str, float]) -> Dict[str, Any]:
     """Project a customer profile onto standardized PC1 (Affluent Loyalty) & PC2 (Digital Engagement)."""
     pc1_score = 0.0
@@ -201,6 +203,7 @@ def classify_customer_persona(customer_features: Dict[str, float]) -> Dict[str, 
     }
 
 
+# Generate calibrated synthetic cohort from JASP loadings; balanced 4-quadrant coverage validates downstream segmentation visuals.
 def generate_calibrated_customer_cohort(n_customers: int = 300, seed: int = 42) -> List[Dict[str, Any]]:
     """Generate a deterministic synthetic customer cohort aligned to the 2 orthogonal PCA factors."""
     if not 20 <= n_customers <= 2000:
