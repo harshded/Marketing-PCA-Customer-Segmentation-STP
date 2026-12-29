@@ -1,0 +1,22 @@
+# Python & Testing
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Raw Datasets, JASP Files & Academic PII (Never Commit)
+*.csv
+*.xlsx
+*.xls
+*.jasp
+*.pdf
+*.docx
+Study Material/
+*certificate*
+
+# OS & Editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
