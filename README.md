@@ -10,6 +10,14 @@
 
 ---
 
+## Executive Impact & Contribution Highlights
+
+- **Compressed** 10 correlated behavioral metrics into **2 orthogonal Varimax PCA dimensions** explaining **75.4% of variance** (`44.7%` Affluent Loyalty + `30.7%` Digital Engagement; `Income ↔ AOV r = +0.886`, `Loyalty ↔ Discount Sensitivity r = -0.801`).
+- **Operationalized** statistical factor loadings into a reproducible Python **4-Quadrant Persona Classifier**, calibrated synthetic cohort engine, and a 4-tab **Streamlit Segmentation App** paired with a walkthrough notebook ([marketing_pca_segmentation.ipynb](notebooks/marketing_pca_segmentation.ipynb)).
+- **Translated** segmentation insights into a dual-continent **STP Go-to-Market strategy** for *AzureVoyage Cruises* across Europe (`$2.1B–$2.5B`, `12–13%` CAGR) and Southeast Asia (`$4.5B`, `~13%` rebound).
+
+---
+
 ## 1. Overview & Business Problem
 
 Modern retail and hospitality teams track dozens of correlated customer metrics (income, order value, spending score, brand loyalty, discount sensitivity, returns, social media engagement) that create redundant targeting rules and wasted ad spend.
