@@ -2,9 +2,11 @@
 
 > **Multivariate Customer Segmentation (JASP Varimax PCA → Reproducible Python Engine), 4-Quadrant Persona Targeting & Luxury Cruise Launch Strategy**
 
-[![Live Interactive App](https://img.shields.io/badge/Streamlit-Customer%20Segmentation%20App-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io/) *(Update with deployed Streamlit Community Cloud URL)*
+[![Live Interactive App](https://img.shields.io/badge/Streamlit-Customer%20Segmentation%20App-FF4B4B?logo=streamlit&logoColor=white)](https://marketing-pca-customer-segmentation-stp.streamlit.app)
 [![Python](https://img.shields.io/badge/Python-3.11%2B%20PCA%20%26%20Persona%20Engine-3776AB?logo=python&logoColor=white)](src/marketing_pca_engine.py)
 [![Tests](https://img.shields.io/badge/Pytest-Unit%20Tested-0A9EDC?logo=pytest&logoColor=white)](tests/test_marketing_pca.py)
+
+> **Live Interactive Dashboard:** [`Marketing Analytics`](https://marketing-pca-customer-segmentation-stp.streamlit.app)  
 
 ---
 
