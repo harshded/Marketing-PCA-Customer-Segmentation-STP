@@ -52,10 +52,48 @@ st.caption(
 )
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Variance Explained (2 PCs)", f"{PCA_EIGENVALUES_JASP['cumulative_var_pct']}%", "PC1 44.7% + PC2 30.7%")
-k2.metric("Strongest Positive Link", "r = +0.886", "Income ↔ Avg Order Value")
-k3.metric("Strongest Inverse Link", "r = -0.801", "Brand Loyalty ↔ Discount Sens.")
-k4.metric("Mean Communality", f"{summary['mean_communality']:.3f}", "Chi-Sq 1543.5 (p < .001)")
+k1.metric(
+    "Variance Explained (2 PCs)",
+    f"{PCA_EIGENVALUES_JASP['cumulative_var_pct']}%",
+    "PC1 44.7% + PC2 30.7%",
+    help="Share of all 10 behavioral variables' information retained after compressing them into 2 clean axes.",
+)
+k2.metric(
+    "Strongest Positive Link",
+    "r = +0.886",
+    "Income ↔ Avg Order Value",
+    help="Higher monthly income correlates tightly with larger average order sizes (p < .001).",
+)
+k3.metric(
+    "Strongest Inverse Link",
+    "r = -0.801",
+    "Brand Loyalty ↔ Discount Sens.",
+    help="Loyal customers are much less discount-sensitive, meaning blanket promos erode margin unnecessarily.",
+)
+k4.metric(
+    "Mean Communality",
+    f"{summary['mean_communality']:.3f}",
+    "Chi-Sq 1543.5 (p < .001)",
+    help="Average share of each customer variable explained by the 2-component Varimax PCA model.",
+)
+
+with st.expander("Quick Guide: How to Use This App & Key Concepts Explained", expanded=False):
+    st.markdown(
+        """
+        **How to navigate this app:**
+        - **Tab 1 (PCA & Correlations):** See how 10 customer metrics group into 2 clean axes and inspect the strongest behavioral links.
+        - **Tab 2 (Persona Map):** Explore the 4 customer quadrants and read the recommended marketing playbook for each segment.
+        - **Tab 3 (Live Scorer):** Adjust any customer's sliders to classify them into a persona and get an instant campaign recommendation.
+        - **Tab 4 (Cruise STP):** Review the Europe & Southeast Asia market sizing and positioning strategy for AzureVoyage Cruises.
+
+        **Key concepts in plain English:**
+        - **Varimax PCA:** Condenses 10 overlapping metrics into 2 independent scores—**PC1 (Affluent Loyalty)** and **PC2 (Digital Engagement)**—so targeting stays simple.
+        - **4-Quadrant Personas:** Combines high/low PC1 and PC2 to separate VIP advocates, traditional loyalists, digital deal-hunters, and low-engagement buyers.
+        - **STP:** Segmentation, Targeting & Positioning—matching the right customer segment to a differentiated product promise.
+        """
+    )
+
+st.divider()
 
 tab1, tab2, tab3, tab4 = st.tabs(
     [
@@ -68,6 +106,9 @@ tab1, tab2, tab3, tab4 = st.tabs(
 
 # --- TAB 1: Varimax PCA Loadings & Correlations ---
 with tab1:
+    st.caption(
+        "What this view shows: Bar charts of how each of the 10 customer metrics loads onto PC1 (Affluent Loyalty) vs. PC2 (Digital Engagement), alongside the top verified correlations."
+    )
     c1, c2 = st.columns([1.2, 1.0])
     with c1:
         st.subheader("Varimax-Rotated Component Loadings (Kaiser Criterion: Eigenvalue > 1)")
@@ -104,6 +145,9 @@ with tab1:
 # --- TAB 2: 4-Quadrant Persona Map ---
 with tab2:
     st.subheader(f"Calibrated Synthetic Customer Cohort Projected onto PC1 × PC2 Space (N = {cohort_n})")
+    st.caption(
+        "What this view shows: Plots customers by Affluent Loyalty (horizontal) vs. Digital Engagement (vertical) to separate four clear personas with distinct marketing playbooks."
+    )
     cohort_df = pd.DataFrame(generate_calibrated_customer_cohort(n_customers=int(cohort_n), seed=int(cohort_seed)))
 
     fig_p = px.scatter(
@@ -134,6 +178,9 @@ with tab2:
 # --- TAB 3: Live Customer Scorer ---
 with tab3:
     st.subheader("Score a Customer Profile into One of the 4 PCA Personas")
+    st.caption(
+        "What this view shows: Enter any customer's demographics and shopping habits to compute their PC1/PC2 scores and see the recommended retention or campaign action."
+    )
     col_a, col_b, col_c = st.columns(3)
     with col_a:
         age = st.slider("Age", 18, 70, 38)
@@ -165,14 +212,30 @@ with tab3:
     )
     st.divider()
     r1, r2, r3 = st.columns(3)
-    r1.metric("Assigned Persona", res["persona"], res["quadrant"])
-    r2.metric("PC1 (Affluent Loyalty)", f"{res['pc1_affluent_loyalty']:+.3f}")
-    r3.metric("PC2 (Digital Engagement)", f"{res['pc2_digital_engagement']:+.3f}")
+    r1.metric(
+        "Assigned Persona",
+        res["persona"],
+        res["quadrant"],
+        help="Customer segment assigned by the sign of PC1 (Affluent Loyalty) and PC2 (Digital Engagement).",
+    )
+    r2.metric(
+        "PC1 (Affluent Loyalty)",
+        f"{res['pc1_affluent_loyalty']:+.3f}",
+        help="Positive values indicate higher income, spending power, average order value, and brand loyalty.",
+    )
+    r3.metric(
+        "PC2 (Digital Engagement)",
+        f"{res['pc2_digital_engagement']:+.3f}",
+        help="Positive values indicate stronger online engagement, social media activity, and purchase frequency.",
+    )
     st.success(f"**Recommended Action:** {res['recommended_strategy']}")
 
 # --- TAB 4: AzureVoyage Cruise Launch STP ---
 with tab4:
     st.subheader("AzureVoyage Cruises — 21-Day Multi-Continent Luxury Launch Strategy")
+    st.caption(
+        "What this view shows: Applies the PCA segmentation insights to size Europe and Southeast Asia luxury cruise markets and identify competitive white space."
+    )
     st.markdown(
         "**Proposed Flagship Routes:** Europe (*Barcelona → Rome → Santorini → Dubrovnik*) & "
         "Southeast Asia (*Singapore → Bali → Phuket → Ho Chi Minh City*)."
